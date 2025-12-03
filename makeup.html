@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Season - Макияж</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f2e7;
+    color: #3a4b2f;
+  }
+header {
+  background-color: #e2d8c8;
+  box-shadow: none;
+  padding: 30px 60px;
+}
+header > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+nav a {
+  color: #3a4b2f;
+  text-decoration: none;
+  font-family: 'Georgia', serif;
+  font-size: 19px;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #536e45;
+}
+.btn-top {
+  background: #526d4a;
+  color: #fff !important;
+  padding: 10px 28px;
+  border-radius: 24px;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none !important;
+  margin-left: 25px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-top:hover {
+  background: #435934;
+}
+
+.page-header {
+  max-width: 900px;
+  margin: 60px auto 40px auto;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Georgia', serif;
+  font-size: 42px;
+  color: #5a624a;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.page-header p {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  color: #3a4b2f;
+  line-height: 1.8;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+}
+ul.services-list {
+  max-width: 720px;
+  margin: 30px auto;
+  padding-left: 0;
+  list-style: none;
+  text-align: left;
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+li a {
+  color: #526d4a;
+  text-decoration: none;
+  cursor: pointer;
+}
+li a:hover {
+  text-decoration: underline;
+}
+
+.service-block {
+  margin-bottom: 60px;
+}
+.service-block h2 {
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  color: #526d4a;
+  margin-bottom: 16px;
+}
+.service-block p {
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  color: #4a4a4a;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.service-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center; /* Центрируем картинки */
+  margin-bottom: 20px;
+}
+
+/* Оформление для блока с ценой под изображением */
+.image-with-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.image-with-price img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.image-price {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  margin-top: 6px;
+  font-weight: bold;
+  color: #3a4b2f;
+}
+.service-price {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+.price-normal {
+  font-weight: normal;
+}
+.price-discount {
+  font-weight: bold;
+  color: #d14836;
+}
+.discount-badge {
+  display: inline-block;
+  background-color: #d14836;
+  color: #fff;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+.back-link {
+  display: block;
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: 'Georgia', serif;
+  color: #526d4a;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid #526d4a;
+  padding: 10px 20px;
+  border-radius: 20px;
+  width: max-content;
+  transition: background-color 0.3s, color 0.3s;
+}
+.back-link:hover {
+  background-color: #526d4a;
+  color: white;
+}
+footer {
+  background-color: #e2d8c8;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #3a4b2f;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <nav>
+      <a href="курсач.html">Главная</a>
+      <a href="cosmetology.html">Косметология</a>
+      <a href="hair.html">Волосы</a>
+      <a href="nails.html">Ногти</a>
+      <a href="makeup.html" aria-current="page" style="font-weight:bold; pointer-events:none; color:#8a927c;">Макияж</a>
+      <a href="brows-lashes.html">Брови и ресницы</a>
+      <a href="massage.html">Массаж</a>
+      <a class="btn-top" href="booking.html">Записаться онлайн</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Макияж</h1>
+  <p>Профессиональное создание образов для каждого случая: от естественного дневного до эффектного вечернего и свадебного макияжа.</p>
+</div>
+
+<div class="content">
+  <h2>Выберите услугу:</h2>
+  <ul class="services-list">
+    <li><a href="#day_makeup">Дневной макияж</a></li>
+    <li><a href="#evening_makeup">Вечерний макияж</a></li>
+    <li><a href="#wedding_makeup">Свадебный макияж</a></li>
+    
+  </ul>
+
+  <div id="day_makeup" class="service-block">
+    <h2>Дневной макияж</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/day_makeup1.jpg" alt="Дневной макияж 1" />
+        <div class="image-price">от 1500 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/day_makeup2.webp" alt="Дневной макияж 2" />
+        <div class="image-price">от 2000 руб.</div>
+      </div>
+    </div>
+    <p>Естественные оттенки, подчеркивающие вашу природную красоту — идеально для работы, школы или повседневных встреч.</p>
+  </div>
+
+  <div id="evening_makeup" class="service-block">
+    <h2>Вечерний макияж</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/evening_makeup1.jpg" alt="Вечерний макияж 1" />
+        <div class="image-price">от 2500 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/evening_makeup2.jpg" alt="Вечерний макияж 2" />
+        <div class="image-price">от 3000 руб.</div>
+      </div>
+    </div>
+    <p>Яркие и выразительные образы для вечеринок, праздников и особых случаев, которые не останутся незамеченными.</p>
+  </div>
+
+  <div id="wedding_makeup" class="service-block">
+    <h2>Свадебный макияж</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/wedding_makeup1.webp" alt="Свадебный макияж 1" />
+        <div class="image-price">от 4000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/wedding_makeup2.jpg" alt="Свадебный макияж 2" />
+        <div class="image-price">от 5000 руб.</div>
+      </div>
+    </div>
+    <p>Деликатный и стойкий макияж для невесты с учетом всех пожеланий и особенностей образа для вашего важного дня.</p>
+  </div>
+
+ 
+
+  <a href="курсач.html" class="back-link">Вернуться на главную</a>
+</div>
+
+<footer>
+  <p>&copy; 2025 Season. Все права защищены.</p>
+</footer>
+
+</body>
+</html>

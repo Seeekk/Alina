@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Season - салон красоты</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f2e7;
+    color: #3a4b2f;
+  }
+
+header {
+  background-color: #e2d8c8; /* новый цвет фона */
+  box-shadow: none;
+  padding: 30px 60px 30px 60px;
+}
+header > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+nav a {
+  color: #3a4b2f;
+  text-decoration: none;
+  font-family: 'Georgia', serif;
+  font-size: 19px;
+  transition: color 0.3s;
+}
+  nav a:hover {color: #536e45;}
+  .btn-top {
+    background: #526d4a;
+    color: #fff !important;
+    padding: 10px 28px;
+    border-radius: 24px;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none !important;
+    margin-left: 25px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-top:hover {background: #435934;}
+
+  /* Hero section */
+.hero-section {
+  width: 75%;
+  margin: 20px auto; /* center the section */
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+  transition: all 0.5s ease; /* add smoothness */
+}
+.hero-section:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  transform: translateY(-5px);
+}
+ .hero-inner {
+  max-width: 100%; /* на всю ширину */
+  margin: 0; /* убрать автоматические отступы */
+  padding: 0; /* убрать внутренние отступы */
+  height: 500px; /* уменьшенная высота для компактности */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.slider {
+  position: relative;
+  width: 100%; /* на всю ширину */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%; /* на всю ширину контейнера */
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.slide.active {
+  opacity: 1;
+  transform: scale(1.02);
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(82,109,74,0.8);
+  border: none;
+  color: white;
+  font-size: 30px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.3s, transform 0.3s;
+  z-index: 2;
+}
+.prev:hover, .next:hover {
+  background-color: rgba(67,89,52,0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+.prev {
+  left: 20px;
+}
+.next {
+  right: 20px;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 50px solid transparent; /* прозрачная граница */
+  border-radius: 0; /* убрать скругление, чтобы было ровнее */
+  transition: border-color 0.5s ease, transform 0.8s ease; /* плавный переход цвета границы и трансформации */
+}
+.slide img:hover {
+  transform: scale(1.05);
+}
+
+/* Остальной CSS остаётся без изменений, ниже идут остальные секции */
+
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+h2 {
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 130px;
+  gap: 6px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.collage img:nth-child(1) {
+  grid-column: span 3;
+  grid-row: span 2;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%;
+}
+.collage img:nth-child(2) {
+  grid-column: span 2;
+  grid-row: span 1;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%;
+}
+.collage img:nth-child(3) {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%;
+}
+.collage img:nth-child(4) {
+  grid-column: span 3;
+  grid-row: span 1;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%;
+}
+.collage img:nth-child(5),
+.collage img:nth-child(6) {
+  grid-column: span 1;
+  grid-row: span 1;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 100%;
+}
+
+/* Категории */
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.categories a.category {
+  display: block;
+  width: 150px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.categories a.category:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+.category img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Специальные предложения */
+.specials {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.offer {
+  width: 300px;
+  background-color: #e2d8c8;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+}
+.offer img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.offer-details {
+  padding: 10px;
+}
+.offer-details p {
+  margin: 5px 0;
+}
+
+/* Мастера */
+.masters {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.master {
+  width: 200px;
+  text-align: center;
+}
+.master img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Отзывы клиентов */
+.reviews {
+  max-width: 600px;
+  margin: 20px auto;
+  text-align: left;
+}
+.reviews blockquote {
+  background-color: #e2d8c8;
+  border-left: 5px solid #526d4a;
+  padding: 15px 20px;
+  font-style: italic;
+  color: #3a4b2f;
+  margin-bottom: 15px;
+}
+.reviews blockquote footer {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: right;
+}
+
+/* Контактный раздел */
+form {
+  max-width: 500px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  padding: 10px;
+  border: 2px solid #526d4a;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Arial', sans-serif;
+  resize: vertical;
+}
+textarea {
+  min-height: 100px;
+}
+button {
+  background-color: #526d4a;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #435934;
+}
+
+/* Подвал */
+footer {
+  background-color: #e2d8c8;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* О нас блок */
+.about-section {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: 40px auto;
+  font-family: 'Georgia', serif;
+  color: #3a4b2f;
+}
+.about-section .about-text {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.8;
+  font-size: 20px;
+}
+.about-section h2 {
+  font-size: 32px;
+  color: #5a624a;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+.about-section p {
+  margin-bottom: 16px;
+}
+</style>
+</head>
+<body>
+
+
+
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img src="D:/frodmi2/курсовая/images/pngwing.com .png" alt="Логотип Season" style="height: 50px;" />
+      <div style="font-family: 'Georgia', serif; font-size: 18px; font-weight: bold; color: #3a4b2f;">
+        С заботой о вашей красоте
+      </div>
+    </div>
+    <nav>
+      <a href="#about-section">О нас</a>
+      <a href="#services-section">Услуги</a>
+      <a href="#masters-section">Мастера</a>
+      <a href="#contacts-section">Контакты</a>
+      <a class="btn-top" href="booking.html">Записаться онлайн</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="slider">
+      <img src="D:/frodmi2/курсовая/images/slide1.webp" alt="Слайд 1" class="slide active" />
+      <img src="D:/frodmi2/курсовая/images/slide2.jpg" alt="Слайд 2" class="slide" />
+      <img src="D:/frodmi2/курсовая/images/slide3.jpg" alt="Слайд 3" class="slide" />
+      <img src="D:/frodmi2/курсовая/images/slide4.avif" alt="Слайд 4" class="slide" />
+      <img src="D:/frodmi2/курсовая/images/slide5.png" alt="Слайд 5" class="slide" />
+      <button class="prev">❮</button>
+      <button class="next">❯</button>
+    </div>
+  </div>
+</section>
+
+<div id="about-section" class="about-section">
+  <div class="about-text">
+    <h2>Добро пожаловать в Season</h2>
+    <p>Зеленый остров со всей палитрой природных оттенков — песка, древесины, белых кораллов, гальки, льна, слоновой кости. Seasons предлагает все, что необходимо каждому в уходе за собой — маникюр, педикюр, услуги визажиста, бровиста, окрашивание или укладка волос.</p>
+    <p>Одна из ключевых миссий проекта - подчеркнуть естественную, природную красоту в соответствии с актуальными модными веяниями.</p>
+  </div>
+  <div class="collage">
+    <img src="D:/frodmi2/курсовая/images/i1.jpg" alt="Интерьер салона фото 1" />
+    <img src="D:/frodmi2/курсовая/images/i2.webp" alt="Интерьер салона фото 2" />
+    <img src="D:/frodmi2/курсовая/images/i3.webp" alt="Интерьер салона фото 3" />
+    <img src="D:/frodmi2/курсовая/images/i4.jpg" alt="Интерьер салона фото 4" />
+  </div>
+</div>
+
+<section id="services-section">
+  <h2>КАТЕГОРИИ УСЛУГ</h2>
+  <div class="categories">
+    <a href="cosmetology.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/face.jpg" alt="Косметология" />
+      <div>Косметология</div>
+    </a>
+    <a href="hair.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/hair.webp" alt="Волосы" />
+      <div>Волосы</div>
+    </a>
+    <a href="nails.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/fgfrg.jpg.webp" alt="Ногти" />
+      <div>Ногти</div>
+    </a>
+    <a href="makeup.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/photo.jpg.webp" alt="Макияж" />
+      <div>Макияж</div>
+    </a>
+    <a href="brows-lashes.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/photo.jpg (1).webp" alt="Брови и ресницы" />
+      <div>Брови и ресницы</div>
+    </a>
+    <a href="massage.html" class="category">
+      <img src="D:/frodmi2/курсовая/images/dsd.jpg.webp" alt="Массаж" />
+      <div>Массаж</div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2>СПЕЦПРЕДЛОЖЕНИЯ МЕСЯЦА</h2>
+  <div class="specials">
+    <div class="offer">
+      <img src="D:/frodmi2/курсовая/images/manik.jpg" alt="МАНИКЮР"/>
+      <div class="offer-details">
+        <p>MAIN ANGIOPHARM (курс 3 сеанса)</p>
+        <p>11 100 р. <s>21 000 р.</s></p>
+      </div>
+    </div>
+    <div class="offer">
+      <img src="D:/frodmi2/курсовая/images/massj.webp" alt="Массаж"/>
+      <div class="offer-details">
+        <p>Курс массажа "5+1"</p>
+        <p>8 000 р. <s>10 000 р.</s></p>
+      </div>
+    </div>
+    <div class="offer">
+      <img src="D:/frodmi2/курсовая/images/vosk.webp" alt="Восковая депиляция"/>
+      <div class="offer-details">
+        <p>WAX КОМПЛЕКС: глубокое бикини + подмышечные впадины</p>
+        <p>1 400 р. <s>1 900 р.</s></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="masters-section">
+  <h2>Наши мастера</h2>
+  <div class="masters">
+    <div class="master">
+      <img src="D:/frodmi2/курсовая/images/photos.png" alt="Мастер Ольга Иванова" />
+      <h3>Ольга Иванова</h3>
+      <p>Опытный визажист с 10-летним стажем, создаёт стильные образы для любых мероприятий.</p>
+    </div>
+    <div class="master">
+      <img src="D:/frodmi2/курсовая/images/photos.png" alt="Мастер Ольга Иванова" />
+      <h3>Екатерина Смирнова</h3>
+      <p>Профессиональный мастер с чувством стиля, который создаст модные стрижки, укладки и окрашивания.</p>
+    </div>
+    <div class="master">
+      <img src="D:/frodmi2/курсовая/images/photos.png" alt="Мастер Ольга Иванова" />
+      <h3>Игорь Кузнецов</h3>
+      <p>Квалифицированный специалист, владеющий техниками расслабляющего и лечебного массажа.</p>
+    </div>
+    <div class="master">
+      <img src="D:/frodmi2/курсовая/images/photos.png" alt="Мастер Ольга Иванова" />
+      <h3>Ольга Левина</h3>
+      <p>Креативный мастер, который позаботится о здоровье и красоте ваших ногтей.</p>
+    </div>
+    <div class="master">
+      <img src="D:/frodmi2/курсовая/images/photos.png" alt="Мастер Ольга Иванова" />
+      <h3>Мария Громова</h3>
+      <p>Опытный специалист, создающий идеально оформленные брови и эффектный объём ресниц.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Отзывы клиентов</h2>
+  <div class="reviews" id="reviews-container">
+    <blockquote>
+      <p>Очень довольна качеством маникюра и вниманием мастеров. Рекомендую!</p>
+      <footer>— Анна П.</footer>
+    </blockquote>
+    <blockquote>
+      <p>У меня была укладка на свадьбу, все прошло идеально. Спасибо команде Season!</p>
+      <footer>— Мария К.</footer>
+    </blockquote>
+  </div>
+  <form id="review-form">
+    <h3>Оставить отзыв</h3>
+    <input type="text" id="reviewer-name" placeholder="Ваше имя" required />
+    <textarea id="review-text" placeholder="Ваш отзыв" required></textarea>
+    <button type="submit">Отправить отзыв</button>
+  </form>
+</section>
+
+<section id="contacts-section">
+  <h2>Контакты</h2>
+  <p>Адрес: наб. реки Лазури, д. 1/1, г. Тверь</p>
+  <p>Телефон: +7 (495) 123-45-67</p>
+  <p>Email: info@seasons.ru</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Season. Все права защищены.</p>
+</footer>
+
+<script>
+  const form = document.getElementById('review-form');
+  const reviewsContainer = document.getElementById('reviews-container');
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const nameInput = document.getElementById('reviewer-name');
+    const textInput = document.getElementById('review-text');
+    const name = nameInput.value.trim();
+    const text = textInput.value.trim();
+    if (name && text) {
+      const blockquote = document.createElement('blockquote');
+      const p = document.createElement('p');
+      p.textContent = text;
+      const footer = document.createElement('footer');
+      footer.textContent = '— ' + name;
+      blockquote.appendChild(p);
+      blockquote.appendChild(footer);
+      reviewsContainer.appendChild(blockquote);
+      nameInput.value = '';
+      textInput.value = '';
+    }
+  });
+</script>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  }
+
+  prevBtn.addEventListener('click', prevSlide);
+  nextBtn.addEventListener('click', nextSlide);
+
+  setInterval(nextSlide, 5000);
+</script>
+
+</body>
+</html>

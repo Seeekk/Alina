@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Season - Косметология</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f2e7;
+    color: #3a4b2f;
+  }
+
+header {
+  background-color: #e2d8c8;
+  box-shadow: none;
+  padding: 30px 60px;
+}
+header > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+nav a {
+  color: #3a4b2f;
+  text-decoration: none;
+  font-family: 'Georgia', serif;
+  font-size: 19px;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #536e45;
+}
+.btn-top {
+  background: #526d4a;
+  color: #fff !important;
+  padding: 10px 28px;
+  border-radius: 24px;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none !important;
+  margin-left: 25px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-top:hover {
+  background: #435934;
+}
+
+.page-header {
+  max-width: 900px;
+  margin: 60px auto 40px auto;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: 'Georgia', serif;
+  font-size: 42px;
+  color: #5a624a;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.page-header p {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  color: #3a4b2f;
+  line-height: 1.8;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+}
+ul.services-list {
+  max-width: 720px;
+  margin: 30px auto;
+  padding-left: 0;
+  list-style: none;
+  text-align: left;
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+li a {
+  color: #526d4a;
+  text-decoration: none;
+  cursor: pointer;
+}
+li a:hover {
+  text-decoration: underline;
+}
+
+.service-block {
+  margin-bottom: 60px;
+}
+.service-block h2 {
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  color: #526d4a;
+  margin-bottom: 16px;
+}
+.service-block p {
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  color: #4a4a4a;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.service-images {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center; /* Центрируем картинки */
+  margin-bottom: 20px;
+}
+/* Оформление для блока с ценой под изображением */
+.image-with-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.image-with-price img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.image-price {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  margin-top: 6px;
+  font-weight: bold;
+  color: #3a4b2f;
+}
+.service-price {
+  font-family: 'Arial', sans-serif;
+  font-size: 20px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+.price-normal {
+  font-weight: normal;
+}
+.price-discount {
+  font-weight: bold;
+  color: #d14836;
+}
+.discount-badge {
+  display: inline-block;
+  background-color: #d14836;
+  color: #fff;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+.back-link {
+  display: block;
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: 'Georgia', serif;
+  color: #526d4a;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid #526d4a;
+  padding: 10px 20px;
+  border-radius: 20px;
+  width: max-content;
+  transition: background-color 0.3s, color 0.3s;
+}
+.back-link:hover {
+  background-color: #526d4a;
+  color: white;
+}
+footer {
+  background-color: #e2d8c8;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 18px;
+  color: #3a4b2f;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <nav>
+      <a href="курсач.html">Главная</a>
+      <a href="cosmetology.html" aria-current="page" style="font-weight:bold; pointer-events:none; color:#8a927c;">Косметология</a>
+      <a href="hair.html">Волосы</a>
+      <a href="nails.html">Ногти</a>
+      <a href="makeup.html">Макияж</a>
+      <a href="brows-lashes.html">Брови и ресницы</a>
+      <a href="massage.html">Массаж</a>
+      <a class="btn-top" href="booking.html">Записаться онлайн</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header">
+  <h1>Косметология</h1>
+  <p>Уход за кожей лица и тела с использованием современных процедур и натуральных средств, которые подчеркнут вашу естественную красоту и подарят ощущение свежести и здоровья.</p>
+</div>
+
+<div class="content">
+  <h2>Выберите услугу:</h2>
+  <ul class="services-list">
+    <li><a href="#cleaning">Очищение и увлажнение</a></li>
+    <li><a href="#peeling">Пилинги и эксфолиация</a></li>
+    <li><a href="#lifting">Лифтинг и антивозрастные процедуры</a></li>
+    <li><a href="#acne">Лечение акне и постакне</a></li>
+    <li><a href="#massage">Массаж лица и лимфодренаж</a></li>
+    <li><a href="#natural">Натуральная косметика</a></li>
+  </ul>
+
+  <!-- Блоки услуг -->
+
+  <div id="cleaning" class="service-block">
+    <h2>Очищение и глубокое увлажнение кожи</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/cleaning1.webp" alt="Очищение кожи" />
+        <div class="image-price">3000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/cleaning2.jpg" alt="Увлажнение кожи" />
+        <div class="image-price">3500 руб.</div>
+      </div>
+    </div>
+    <p>Профессиональные процедуры для глубокой очистки кожи лица и интенсивного увлажнения, которые помогут восстановить здоровье и свежесть вашей кожи.</p>
+  </div>
+
+  <div id="peeling" class="service-block">
+    <h2>Пилинги и мягкая эксфолиация</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/peeling1.png" alt="Химический пилинг" />
+        <div class="image-price">4000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/peeling2.jpg" alt="Мягкая эксфолиация" />
+        <div class="image-price">4200 руб.</div>
+      </div>
+    </div>
+    <p>Удаление омертвевших клеток с помощью современных методик, улучшение текстуры кожи и выравнивание тона лица.</p>
+  </div>
+
+  <div id="lifting" class="service-block">
+    <h2>Лифтинг и антивозрастные процедуры</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/lifting1.webp" alt="Лифтинг лица" />
+        <div class="image-price">8000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/lifting2.webp" alt="Массаж лица" />
+        <div class="image-price">8500 руб.</div>
+      </div>
+    </div>
+    <p>Современные техники для подтяжки кожи, уменьшения морщин и поддержания молодости и упругости кожи.</p>
+  </div>
+
+  <div id="acne" class="service-block">
+    <h2>Лечение акне и постакне</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/acne1.jpg" alt="Лечение акне" />
+        <div class="image-price">5000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/acne2.webp" alt="Постакне уход" />
+        <div class="image-price">5200 руб.</div>
+      </div>
+    </div>
+    <p>Индивидуальные программы для борьбы с акне и устранения следов после воспалений, восстановления здоровья кожи.</p>
+  </div>
+
+  <div id="massage" class="service-block">
+    <h2>Массаж лица и лимфодренаж</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/massage1.jpg" alt="Массаж лица" />
+        <div class="image-price">3500 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/massage2.png" alt="Лимфодренаж" />
+        <div class="image-price">3700 руб.</div>
+      </div>
+    </div>
+    <p>Расслабляющие и восстанавливающие массажные процедуры для улучшения кровообращения и общего состояния кожи.</p>
+  </div>
+
+  <div id="natural" class="service-block">
+    <h2>Использование натуральной косметики</h2>
+    <div class="service-images">
+      <div class="image-with-price">
+        <img src="images/natural1.webp" alt="Натуральная косметика" />
+        <div class="image-price">6000 руб.</div>
+      </div>
+      <div class="image-with-price">
+        <img src="images/natural2.jpg" alt="Органическая косметика" />
+        <div class="image-price">6200 руб.</div>
+      </div>
+    </div>
+    <p>Применение только натуральных и органических средств, которые поддерживают здоровье кожи без искусственных добавок и агрессивных компонентов.</p>
+  </div>
+
+  <a href="курсач.html" class="back-link">Вернуться на главную</a>
+</div>
+
+<footer>
+  <p>&copy; 2025 Season. Все права защищены.</p>
+</footer>
+
+</body>
+</html>

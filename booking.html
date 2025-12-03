@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Регистрация и авторизация - Season</title>
+<style>
+  body { margin:0; font-family:'Arial',sans-serif; background:#f5f2e7; color:#3a4b2f; padding:40px 20px; }
+  header { background:#e2d8c8; padding:20px 60px; text-align:right; }
+  header a { color:#3a4b2f; font-family:'Georgia',serif; font-size:18px; text-decoration:none; font-weight:bold; }
+  header a:hover { color:#526d4a; }
+  h1 { font-family:'Georgia', serif; color:#5a624a; text-align:center; margin-bottom:30px; }
+  .form-container { max-width:400px; margin:0 auto; background:#e2d8c8; padding:20px; border-radius:12px; }
+  .form-toggle { display:flex; justify-content:center; margin-bottom:20px; }
+  .form-toggle button { background:#526d4a; border:none; color:#fff; padding:10px 20px; margin:0 5px; cursor:pointer; border-radius:24px; font-weight:bold; transition:background-color 0.3s; }
+  .form-toggle button.active, .form-toggle button:hover { background:#435934; }
+  form { display:none; flex-direction:column; gap:15px; }
+  form.active { display:flex; }
+  input[type="text"], input[type="email"], input[type="password"] { padding:12px; border:2px solid #526d4a; border-radius:8px; font-size:16px; font-family:'Arial',sans-serif; }
+  button.submit-btn { background:#526d4a; color:#fff; padding:14px; border:none; border-radius:24px; font-weight:bold; font-size:18px; cursor:pointer; transition:background-color 0.3s; }
+  button.submit-btn:hover { background:#435934; }
+  .error { color:red; text-align:center; }
+  .success { color:green; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="курсач.html">← Вернуться на главную</a>
+</header>
+
+<h1>Авторизация и регистрация</h1>
+
+<div class="form-container">
+  <div class="form-toggle">
+    <button id="loginBtn" class="active">Вход</button>
+    <button id="registerBtn">Регистрация</button>
+  </div>
+  <form id="loginForm" class="active">
+    <input type="text" id="loginUsername" placeholder="Имя пользователя" required />
+    <input type="password" id="loginPassword" placeholder="Пароль" required />
+    <button type="submit" class="submit-btn">Войти</button>
+    <div id="loginError" class="error"></div>
+  </form>
+  <form id="registerForm">
+    <input type="text" id="registerUsername" placeholder="Имя пользователя" required />
+    <input type="email" id="registerEmail" placeholder="Email" required />
+    <input type="password" id="registerPassword" placeholder="Пароль" required />
+    <input type="password" id="registerConfirmPassword" placeholder="Подтвердите пароль" required />
+    <button type="submit" class="submit-btn">Зарегистрироваться</button>
+    <div id="registerError" class="error"></div>
+    <div id="registerSuccess" class="success"></div>
+  </form>
+</div>
+
+<script>
+  const loginBtn = document.getElementById("loginBtn");
+  const registerBtn = document.getElementById("registerBtn");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+  const loginError = document.getElementById("loginError");
+  const registerError = document.getElementById("registerError");
+  const registerSuccess = document.getElementById("registerSuccess");
+
+  loginBtn.addEventListener("click", () => {
+    loginBtn.classList.add("active");
+    registerBtn.classList.remove("active");
+    loginForm.classList.add("active");
+    registerForm.classList.remove("active");
+    loginError.textContent = "";
+    registerError.textContent = "";
+    registerSuccess.textContent = "";
+  });
+
+  registerBtn.addEventListener("click", () => {
+    registerBtn.classList.add("active");
+    loginBtn.classList.remove("active");
+    registerForm.classList.add("active");
+    loginForm.classList.remove("active");
+    loginError.textContent = "";
+    registerError.textContent = "";
+    registerSuccess.textContent = "";
+  });
+
+  const usersKey = "usersList";
+
+  function getUsers() {
+    return JSON.parse(localStorage.getItem(usersKey)) || [];
+  }
+
+  function saveUser(user) {
+    const users = getUsers();
+    users.push(user);
+    localStorage.setItem(usersKey, JSON.stringify(users));
+  }
+
+  registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    registerError.textContent = "";
+    registerSuccess.textContent = "";
+
+    const username = document.getElementById("registerUsername").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("registerConfirmPassword").value;
+
+    if (password !== confirmPassword) {
+      registerError.textContent = "Пароли не совпадают";
+      return;
+    }
+
+    const users = getUsers();
+    if (users.find(u => u.username === username)) {
+      registerError.textContent = "Имя пользователя уже занято";
+      return;
+    }
+
+    saveUser({ username: username, email: email, password: password });
+    registerSuccess.textContent = "Регистрация прошла успешно, теперь войдите";
+    registerForm.reset();
+    loginBtn.click();
+  });
+
+  loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    loginError.textContent = "";
+
+    const username = document.getElementById("loginUsername").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const users = getUsers();
+
+    const user = users.find(u => u.username === username && u.password === password);
+
+    if (user) {
+      window.location.href = 'booking2.html'; // переходим на страницу бронирования
+    } else {
+      loginError.textContent = "Неверное имя пользователя или пароль";
+    }
+  });
+</script>
+
+<script>
+  document.getElementById('registerForm').addEventListener('submit', async function(e) {
+  e.preventDefault();  // предотвращаем стандартную отправку формы
+
+  // Читаем данные из формы
+  const username = this.registerUsername.value.trim();
+  const email = this.registerEmail.value.trim();
+  const password = this.registerPassword.value;
+  const confirmPassword = this.registerConfirmPassword.value;
+
+  // Проверяем подтверждение пароля
+  if (password !== confirmPassword) {
+    document.getElementById('registerError').textContent = "Пароли не совпадают";
+    return;
+  }
+
+  // Подготавливаем данные для отправки
+  const data = { username, email, password };
+
+  // Отправляем POST запрос на серверный API /register
+  try {
+    const response = await fetch('/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+    if (response.ok) {
+      // Очистить ошибки, показать успех
+      document.getElementById('registerError').textContent = "";
+      document.getElementById('registerSuccess').textContent = "Регистрация прошла успешно. Войдите.";
+      this.reset();
+    } else {
+      // Показать ошибку от сервера
+      document.getElementById('registerError').textContent = result.error || "Ошибка регистрации";
+      document.getElementById('registerSuccess').textContent = "";
+    }
+  } catch (err) {
+    document.getElementById('registerError').textContent = "Ошибка сети";
+  }
+});
+</script>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const username = this.loginUsername.value.trim();
+  const password = this.loginPassword.value;
+
+  try {
+    const response = await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    const result = await response.json();
+
+    if(response.ok) {
+      window.location.href = 'booking.html';  // Переходим на страницу бронирования
+    } else {
+      document.getElementById('loginError').textContent = result.error || "Ошибка входа";
+    }
+  } catch (err) {
+    document.getElementById('loginError').textContent = "Ошибка сети";
+  }
+});
+</script>
+
+</body>
+</html>
