@@ -195,6 +195,92 @@ footer {
   font-size: 18px;
   color: #3a4b2f;
 }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 20px;
+  }
+  header > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .btn-top {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .page-header {
+    margin: 40px auto 20px auto;
+    padding: 0 20px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+  }
+  .page-header p {
+    font-size: 18px;
+  }
+
+  .content {
+    padding: 0 10px;
+  }
+  ul.services-list {
+    font-size: 16px;
+  }
+
+  .service-images {
+    gap: 10px;
+  }
+  .image-with-price img {
+    width: 200px;
+    height: 160px;
+  }
+  .image-price {
+    font-size: 14px;
+  }
+
+  .service-block h2 {
+    font-size: 24px;
+  }
+  .service-block p {
+    font-size: 16px;
+  }
+
+  footer {
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 28px;
+  }
+  .page-header p {
+    font-size: 16px;
+  }
+
+  .image-with-price img {
+    width: 150px;
+    height: 120px;
+  }
+
+  .service-block h2 {
+    font-size: 22px;
+  }
+  .service-block p {
+    font-size: 14px;
+  }
+
+  .back-link {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+}
 </style>
 </head>
 <body>
